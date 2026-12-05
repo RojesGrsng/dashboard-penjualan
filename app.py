@@ -26,9 +26,9 @@ def grafik_batang(wadah, judul, seri):
     tabel["juta"] = tabel["total"] / 1e6
     chart = alt.Chart(tabel).mark_bar(color=WARNA, cornerRadiusEnd=3).encode(
         x=alt.X("juta:Q", title="Juta rupiah"),
-        y=alt.Y("nama:N", sort="-x", title=None, axis=alt.Axis(labelLimit=200)),
+        y=alt.Y("nama:N", sort="-x", title=None, axis=alt.Axis(labelLimit=200, labelOverlap=False)),
         tooltip=[alt.Tooltip("nama:N", title="Nama"), alt.Tooltip("juta:Q", title="Juta Rp", format=",.1f")],
-    ).properties(height=max(len(tabel) * 30, 120))
+    ).properties(height=max(len(tabel) * 30, 160))
     with wadah.container(border=True):
         st.markdown(f"**{judul}**")
         st.altair_chart(chart, width="stretch")
